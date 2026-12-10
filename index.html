@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windpipes and Crests</title>
+<meta name="claude:search" content="An illustrated explainer on modelling animal calls from airway anatomy: a crane's coiled windpipe and the hollow crest of the dinosaur Parasaurolophus, drawn side by side with their airways traced. Visitors play simulated and real calls, read how a long tube shapes sound, see the model tuned on one crane species and checked against another, and review the model's assumptions. Resembles a natural-history museum exhibit panel on paleo-acoustics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday science, an exhibit you can listen to
+   IDEA a natural-history museum panel: specimen drawings with the airway traced in red
+   PICTURE crane and Parasaurolophus side by side, airways in red with a sound pulse travelling out
+   COLOUR white ground, sand specimen band, crane grey, dinosaur olive, airway red accent
+   TYPE Archivo 800 titles, Archivo text
+   LAYOUT title across the top, specimen band full width beneath, then tube lengths, sounds, physics */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121518);--ink:light-dark(#17191c,#e8eaed);--muted:light-dark(#5a6068,#a5acb4);--rule:light-dark(#e2ddd2,#2b3036);--field:light-dark(#ebe4d4,#1c2125);--panel:light-dark(#f6f3ec,#191d21);--red:light-dark(#d62839,#ff5d6a);--crane:light-dark(#c6c3bc,#727781);--crane-d:light-dark(#8d8982,#4f545c);--dino:light-dark(#7d8d50,#6e7e47);--dino-d:light-dark(#56633a,#4a5632);--bone:light-dark(#fbf8f1,#2c3238);--beak:light-dark(#3f3e3b,#cfcfca);--crown:light-dark(#a51f2d,#c2404c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;max-width:17em}
+h2{font-weight:800;font-size:clamp(24px,2.8vw,32px);line-height:1.1;letter-spacing:-.015em;margin:0 0 12px;text-wrap:balance}
+h3{font-size:18px;margin:0 0 6px;line-height:1.3}
+p{margin:0 0 12px}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+.lede{font-size:clamp(17px,1.6vw,19px);max-width:44em;color:var(--ink)}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.top{padding-bottom:20px}
+.nav{display:flex;gap:6px 20px;flex-wrap:wrap;margin-top:18px;font-size:15px;font-weight:600}
+.nav a{text-decoration:none;border-bottom:2px solid var(--rule);padding-bottom:2px}
+.nav a:hover{border-color:var(--red)}
+.field{background:var(--field)}
+.specimens{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(16px,3vw,40px);align-items:end}
+.spec svg{width:100%;height:auto;display:block}
+.spec figcaption{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;border-top:1.5px solid var(--ink);padding-top:10px;margin-top:4px}
+.spec .name{font-weight:800;font-size:19px}
+.spec .name span{font-weight:400;color:var(--muted);font-size:15px}
+figure{margin:0}
+svg text{font-family:Archivo,system-ui,sans-serif;font-size:18px;fill:var(--ink);paint-order:stroke;stroke:var(--field);stroke-width:4px;stroke-linejoin:round}
+.lead{stroke:var(--ink);stroke-width:1;fill:none}
+.air{fill:none;stroke:var(--red);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.pulse{fill:var(--red)}
+@media (prefers-reduced-motion:reduce){.pulse{display:none}}
+.note{margin-top:14px;font-size:14px;color:var(--muted)}
+.tubes{display:grid;gap:10px;margin-top:6px}
+.tube{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:6px 16px;align-items:center}
+.tube .lab{font-weight:600;line-height:1.3}
+.tube .lab span{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.track{height:18px;position:relative}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:var(--red)}
+.track i.cr{background:var(--crane-d)}
+.track i.di{background:var(--dino)}
+.tube .val{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;font-size:15px}
+.tube .val b{display:block}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+.tracks{display:grid;gap:8px;margin-top:10px}
+.player{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;align-items:center;padding:10px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--rule)}
+.player button{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;cursor:pointer;grid-row:span 2}
+.player button:hover{background:var(--red)}
+.player button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.player.on button{background:var(--red)}
+.player .t{font-weight:600;line-height:1.3}
+.player .d{font-size:14px;color:var(--muted);line-height:1.4}
+.player .bar{grid-column:2;height:3px;background:var(--rule);border-radius:2px;overflow:hidden}
+.player .bar i{display:block;height:100%;width:0;background:var(--red)}
+.step-h{display:flex;align-items:center;gap:10px;font-size:19px;margin:34px 0 12px}.step-h span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-size:15px;font-weight:800;flex:none}
+.stack3{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;max-width:980px}
+.group-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,36px);margin-top:18px}
+.step svg{width:100%;height:auto;display:block;margin-bottom:10px;background:var(--panel);border-radius:10px}
+.step svg text{stroke:var(--panel);font-size:14px}
+.shot{background:#fff;border-radius:10px;padding:10px;border:1px solid var(--rule)}
+.shot img{width:100%;height:auto;display:block}
+.shot+figcaption,.cap{font-size:14px;color:var(--muted);margin-top:8px}
+.pair{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:8px}
+ul{padding-left:1.2em;margin:0 0 12px}
+li{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:14px}
+td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.rule{border-top:1px solid var(--rule)}
+.foot{font-size:14px;color:var(--muted)}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}.step{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;align-items:start}.pair{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.specimens{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tube{grid-template-columns:minmax(0,1fr) auto}.tube .track{grid-column:1/-1;grid-row:2}.step{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--muted);font-size:12.5px;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band top"><div class="wrap">
+<h1>Hearing a dinosaur's crest by first listening to cranes</h1>
+<p class="lede">The crest of <i>Parasaurolophus</i> is a bony tube about two and a half metres long, and long tubes shape sound in ways physics can predict. Cranes route their windpipes through a similar loop, and cranes are still alive to record. So we built one simulation, tuned it on one crane species, checked its prediction for a second, and then gave it the crest.</p>
+<nav class="nav" aria-label="Sections"><a href="#listen">Listen</a><a href="#physics">The physics</a><a href="#crane-test">The crane test</a><a href="#dinosaur">The dinosaur</a><a href="#assumptions">Assumptions</a><a href="#sources">Sources</a></nav>
+</div></header>
+
+<section class="band field" aria-label="The two airways"><div class="wrap">
+<div class="specimens">
+<figure class="spec">
+<svg viewBox="0 0 400 430" role="img" aria-label="Side view of a crane with its windpipe traced in red: from the syrinx in the chest, through coils inside the breastbone keel, up the neck to the beak.">
+<ellipse cx="200" cy="416" rx="80" ry="6" fill="var(--crane-d)" opacity=".35"/>
+<g stroke="var(--beak)" stroke-width="4" stroke-linecap="round" fill="none"><path d="M186 258 L183 330 L186 412"/><path d="M206 258 L211 330 L216 412"/><path d="M170 413 H198 M204 413 H230"/></g>
+<path d="M130 210 C100 220 84 252 96 282 C108 268 124 256 144 248 Z" fill="var(--crane-d)"/>
+<path d="M118 222 C130 182 200 170 262 186 C286 193 292 216 276 236 C252 262 172 268 130 250 C118 244 114 234 118 222 Z" fill="var(--crane)"/>
+<path d="M148 206 C190 194 236 200 264 214" stroke="var(--crane-d)" stroke-width="2" fill="none"/>
+<path d="M262 202 C300 170 250 120 285 95 C300 85 300 78 305 72" stroke="var(--crane)" stroke-width="18" stroke-linecap="round" fill="none"/>
+<circle cx="304" cy="70" r="14" fill="var(--crane)"/>
+<path d="M291 62 C294 52 308 52 312 60 L306 66 Z" fill="var(--crown)"/>
+<path d="M314 64 L374 81 L314 77 Z" fill="var(--beak)"/>
+<circle cx="307" cy="67" r="2.2" fill="var(--ink)"/>
+<ellipse cx="242" cy="238" rx="38" ry="21" fill="var(--bone)" stroke="var(--crane-d)" stroke-dasharray="3 3"/>
+<path id="craneAir" class="air" d="M226 212 C222 228 214 240 226 247 C244 255 264 247 260 234 C256 222 236 222 236 235 C236 247 258 251 269 240 C277 230 272 214 268 200 C300 170 250 120 285 95 C300 85 302 78 312 71 L326 74"/>
+<circle cx="226" cy="212" r="6" fill="var(--bg)" stroke="var(--red)" stroke-width="3"/>
+<circle class="pulse" r="5"><animateMotion dur="2.6s" repeatCount="indefinite" rotate="auto"><mpath href="#craneAir"/></animateMotion></circle>
+<path class="lead" d="M336 44 L326 70"/><text x="340" y="36" text-anchor="middle">sound out</text>
+<path class="lead" d="M292 132 L314 132"/><text x="318" y="138">windpipe</text>
+<path class="lead" d="M222 212 L146 150"/><text x="140" y="134" text-anchor="end">syrinx:</text><text x="140" y="155" text-anchor="end">the source</text>
+<path class="lead" d="M258 254 L266 300"/><text x="258" y="320">coiled inside</text><text x="258" y="341">the breastbone</text>
+</svg>
+<figcaption><div class="name">Crane <span>about 1.2 m tall</span></div><div id="hero-crane"></div></figcaption>
+</figure>
+<figure class="spec">
+<svg viewBox="0 0 640 430" role="img" aria-label="Side view of Parasaurolophus with its airway traced in red: from the throat up into the long backward crest, round its tip, and forward to the nostrils at the front of the snout.">
+<ellipse cx="300" cy="416" rx="210" ry="7" fill="var(--dino-d)" opacity=".35"/>
+<path d="M175 200 C120 190 60 180 8 170 C60 198 120 232 186 252 Z" fill="var(--dino)"/>
+<path d="M398 245 L414 245 L420 396 L403 396 Z M398 396 H430 V405 H396 Z" fill="var(--dino-d)"/>
+<path d="M170 215 C180 160 280 140 380 160 C430 170 446 205 432 240 C410 285 260 300 200 278 C175 268 165 240 170 215 Z" fill="var(--dino)"/>
+<path d="M395 178 C430 152 458 136 480 124 L502 156 C472 172 444 202 424 232 Z" fill="var(--dino)"/>
+<ellipse cx="262" cy="276" rx="46" ry="56" fill="var(--dino-d)"/>
+<path d="M248 318 L284 318 L292 400 L262 400 Z M254 400 H314 V410 H252 Z" fill="var(--dino-d)"/>
+<path d="M492 112 C462 86 412 62 366 48" stroke="var(--dino-d)" stroke-width="26" stroke-linecap="round" fill="none"/>
+<path d="M470 112 C500 100 540 118 590 150 C600 158 596 172 582 172 C550 172 500 165 478 150 C462 140 460 120 470 112 Z" fill="var(--dino)"/>
+<path d="M540 160 C560 164 576 166 588 166" stroke="var(--dino-d)" stroke-width="2" fill="none"/>
+<circle cx="500" cy="126" r="3" fill="var(--ink)"/>
+<path id="dinoAir" class="air" d="M455 184 C466 168 482 152 488 138 C492 128 494 122 490 118 C460 94 412 70 370 56 C356 52 354 42 368 42 C412 54 462 80 494 106 C520 124 552 138 579 150"/>
+<circle cx="455" cy="184" r="6" fill="var(--bg)" stroke="var(--red)" stroke-width="3"/>
+<circle class="pulse" r="5.5"><animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#dinoAir"/></animateMotion></circle>
+<path class="lead" d="M580 152 L600 204"/><text x="630" y="224" text-anchor="end">nostrils:</text><text x="630" y="245" text-anchor="end">sound out</text>
+<path class="lead" d="M352 46 L304 46"/><text x="298" y="40" text-anchor="end">airway runs up</text><text x="298" y="61" text-anchor="end">the crest and back</text>
+<path class="lead" d="M455 190 L462 268"/><text x="446" y="288">source in the throat</text><text x="446" y="309">(organ unknown)</text>
+</svg>
+<figcaption><div class="name"><i>Parasaurolophus</i> <span>about 9.5 m long</span></div><div id="hero-dino"></div></figcaption>
+</figure>
+</div>
+<p class="note">Red line: the air path from the sound source to the opening, as modelled, with a pulse travelling the way sound goes. The two animals are not drawn to the same scale.</p>
+</div></section>
+
+<section class="band" aria-labelledby="tubes-h"><div class="wrap">
+<h2 id="tubes-h">Straightened out, the two airways are not so different</h2>
+<p class="muted" style="max-width:46em">Each airway is modelled as one tube, closed at the source and open at the far end. Its lowest resonance is the speed of sound divided by four times its length. Further resonances are spaced twice that far apart, and that spacing is the size of a pitch jump when the tube captures the source.</p>
+<div class="tubes" id="tubes"></div>
+</div></section>
+
+<section class="band rule" id="listen" aria-labelledby="listen-h"><div class="wrap">
+<h2 id="listen-h">Listen</h2>
+<p class="muted">Use headphones or a speaker with real bass: much of the adult dinosaur's sound sits at 30 to 100 Hz, which laptop speakers barely reproduce. Crane clips marked “real” are recordings; everything else is simulated. The crane clips follow the order of the test below.</p>
+<div class="cols">
+<div><div class="group-h"><h3>Cranes</h3></div><div class="tracks" id="t-crane"></div></div>
+<div><div class="group-h"><h3><i>Parasaurolophus</i></h3></div><div class="tracks" id="t-dino"></div></div>
+</div>
+</div></section>
+
+<section class="band rule" id="physics" aria-labelledby="physics-h"><div class="wrap">
+<h2 id="physics-h">How a long tube shapes a call</h2>
+<div class="steps">
+<div class="step">
+<svg viewBox="0 0 240 130" role="img" aria-label="Two tissue flaps pushed apart by air from the lungs, releasing a puff.">
+<path d="M20 65 H90" stroke="var(--muted)" stroke-width="2" marker-end="url(#ah)"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--muted)"/></marker></defs>
+<path d="M100 20 C130 20 140 52 150 60 L100 60 Z" fill="var(--crane-d)"/><path d="M100 110 C130 110 140 78 150 70 L100 70 Z" fill="var(--crane-d)"/>
+<circle cx="178" cy="65" r="9" fill="var(--red)" opacity=".85"/><circle cx="205" cy="65" r="6" fill="var(--red)" opacity=".5"/><circle cx="224" cy="65" r="4" fill="var(--red)" opacity=".3"/>
+<text x="20" y="54">lung pressure</text><text x="150" y="112">puffs of air</text>
+</svg>
+<div><h3>1. A vibrating flap makes the buzz</h3><p>Air pressure from the lungs pushes a flap of tissue open; it springs back, opens again, and chops the airflow into puffs. Left alone, it vibrates at its own preferred pitch, set by its mass and stiffness. In birds this is the syrinx at the bottom of the windpipe. In the dinosaur we don't know which organ it was.</p></div>
+</div>
+<div class="step">
+<svg viewBox="0 0 240 130" role="img" aria-label="A tube closed at the source end and open at the far end, with the first two standing-wave patterns drawn inside.">
+<rect x="20" y="40" width="200" height="50" rx="4" fill="var(--bone)" stroke="var(--muted)"/>
+<path d="M20 40 V90" stroke="var(--ink)" stroke-width="4"/>
+<path d="M20 65 C80 65 160 45 220 40 M20 65 C80 65 160 85 220 90" stroke="var(--red)" stroke-width="2" fill="none"/>
+<path d="M20 65 C50 65 70 85 100 90 C140 80 160 50 180 45 C200 50 210 60 220 65" stroke="var(--red)" stroke-width="1.4" fill="none" opacity=".55"/>
+<text x="20" y="28">source end</text><text x="220" y="28" text-anchor="end">open end</text><text x="120" y="116" text-anchor="middle">length L</text>
+</svg>
+<div><h3>2. The tube echoes it back</h3><p>Each puff runs to the open end, reflects, and returns after a round trip. Frequencies whose echoes arrive in step are reinforced: the resonances, at odd multiples of speed of sound ÷ 4L. A longer tube puts them lower and closer together, which listeners hear as a bigger animal. That is Tecumseh Fitch's explanation for why so many birds have long windpipes.</p></div>
+</div>
+<div class="step">
+<svg viewBox="0 0 240 130" role="img" aria-label="Two small graphs: on the left pitch rises smoothly with the source; on the right it climbs in steps.">
+<path d="M18 110 H112 M18 110 V20 M128 110 H222 M128 110 V20" stroke="var(--muted)" stroke-width="1.2"/>
+<path d="M24 100 L106 30" stroke="var(--ink)" stroke-width="3" fill="none"/>
+<path d="M134 100 H160 V76 H186 V52 H212 V28" stroke="var(--red)" stroke-width="3" fill="none"/>
+<text x="64" y="14" text-anchor="middle">filter</text><text x="176" y="14" text-anchor="middle">captured</text>
+<text x="64" y="126" text-anchor="middle">source tuning</text><text x="176" y="126" text-anchor="middle">source tuning</text>
+</svg>
+<div><h3>3. Filter, or captor</h3><p>If the echo is weak, the flap keeps its own pitch and the tube only colours the sound, like a human voice. If the echo is strong, the tube captures the flap and the pitch locks to a resonance: glides turn into steps, like a trumpet. A narrow tube relative to the source, low wall losses and light tissue all favour capture. Which regime an animal is in is the open question the crane can test.</p></div>
+</div>
+</div>
+</div></section>
+
+<section class="band rule" id="crane-test" aria-labelledby="crane-h"><div class="wrap">
+<h2 id="crane-h">The crane test: tune on one species, predict another</h2>
+<p class="muted" style="max-width:46em">A model that is only tuned to fit one recording has not been tested. So the settings were fitted on a sandhill crane, then used without change to predict the whooping crane, whose windpipe is half again as long, and the prediction was checked against whooping crane recordings.</p>
+
+<h3 class="step-h"><span>1</span>Calibrate on the sandhill crane</h3>
+<div class="pair">
+<figure><div class="shot"><img src="fig/rattle_compare.png" alt="Three spectrograms. Top: a real sandhill crane's pulsed rattle, with pulses gliding in pitch. Middle: the model with its first settings, holding two flat tones. Bottom: the calibrated model, with pulses that glide." loading="lazy"></div><figcaption class="cap">The same pulse-by-pulse pitch instructions, played through the model before and after calibration, under a real sandhill crane.</figcaption></figure>
+<div>
+<p>The model's first settings were guesses. With them, the windpipe captures the source: as the source is retuned, the pitch holds, then jumps by one resonance step.</p>
+<p>A real sandhill crane recording from Yellowstone showed something else. Inside 50-millisecond pulses, the pitch glides smoothly by 40 to 75 Hz, for example from 495 to 545 Hz. A captured source could not do that.</p>
+<p>Two settings were then varied until the model glided too:</p>
+<div class="scroll"><table>
+<thead><tr><th>Tissue mass</th><th>Wall loss</th><th>Pitch follows a glide</th></tr></thead>
+<tbody>
+<tr><td class="num">×1 (first guess)</td><td class="num">×1</td><td>about 5% of the time</td></tr>
+<tr><td class="num">×8</td><td class="num">×1</td><td>16%</td></tr>
+<tr><td class="num">×4</td><td class="num">×3</td><td>44%</td></tr>
+<tr><td class="num"><b>×8</b></td><td class="num"><b>×3</b></td><td><b>61%, no jumps (chosen)</b></td></tr>
+<tr><td class="num">any</td><td class="num">×10</td><td>near 100% in slow sweeps, but the tube stops mattering</td></tr>
+</tbody></table></div>
+<p class="small muted" style="margin-top:10px">Wall loss is relative to a smooth rigid tube; a real windpipe has cartilage rings and a wet lining. One recording can't separate mass from loss, only their combined effect.</p>
+</div>
+</div>
+
+<h3 class="step-h"><span>2</span>Predict the whooping crane</h3>
+<div class="pair">
+<figure><div class="shot"><img src="fig/crane_sweep.png" alt="Two graphs of pitch heard against source tuning for a whooping crane. Left, first settings: with a 1.5 m windpipe the pitch climbs in steps about 117 Hz apart, and with a 0.75 m windpipe in steps twice as wide. Right, sandhill-calibrated settings: all three conditions follow the source in a nearly straight line." loading="lazy"></div><figcaption class="cap">Slowly retuning the source through whooping-crane pitches. Faint red lines: the 1.5 m windpipe's resonances.</figcaption></figure>
+<div>
+<p>Whooping cranes have the longer windpipe, about 1.5 m, so its resonances are only 117 Hz apart. With the first settings it would capture the source in steps (left).</p>
+<p>With the settings calibrated on the sandhill, the prediction is different (right): at whooping-crane pitches, around 1 kHz, the windpipe barely moves the pitch. It colours the sound but leaves the pitch to the syrinx, so a whooping crane should be able to hold or bend a note freely.</p>
+<p>To make the prediction concrete, the calibrated model was steered along the pitch and loudness of a real call (clip 4 in <a href="#listen">Listen</a>).</p>
+</div>
+</div>
+
+<h3 class="step-h"><span>3</span>Check it against real whooping cranes</h3>
+<div class="stack3">
+<figure><div class="shot"><img src="fig/whooping_compare.png" alt="Top: spectrograms of a real whooping crane call and two model calls, all near 1 kHz with harmonics above. The real call and the light-tissue model have strong upper harmonics; the calibrated model's upper harmonics are faint. Bottom: harmonic levels relative to the first harmonic; the real calls stay within a few decibels, the calibrated model drops 10 to 30 decibels." loading="lazy"></div><figcaption class="cap">One call of a female whooping crane (xeno-canto XC329823) beside the model steered along the same pitch. Bottom: harmonic levels for seven of her calls.</figcaption></figure>
+<div>
+<p>The test recording is a single female in Florida, from xeno-canto. “Model” below is the sandhill-calibrated prediction.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Feature</th><th>Real female</th><th>Model</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>Held note</td><td class="num">1004 Hz, wobble ±2.6 Hz</td><td class="num">979 Hz, ±2.2 Hz</td><td>Matches, but weak: 1 kHz happens to sit on a resonance, so the first settings hold it too</td></tr>
+<tr><td>End of the call</td><td>Smooth fall to about 900 Hz, then an abrupt break</td><td>Smooth fall, no break</td><td>Partly</td></tr>
+<tr><td>2nd to 4th harmonics</td><td class="num">−1, −5, −2 dB</td><td class="num">−9, −26, −18 dB</td><td><b>Fails:</b> far too dull</td></tr>
+</tbody></table></div>
+</div>
+</div>
+
+<h3 class="step-h"><span>4</span>What the check says</h3>
+<div class="cols">
+<p>The prediction about pitch survives: the real bird holds a dead-steady note and bends it smoothly, as the calibrated model says it can. But the test is not strong, because a steady held note can't distinguish a source that follows from one that is captured.</p>
+<p>The timbre fails, and the source is to blame, not the windpipe. Heavy tissue vibrates too smoothly at 1 kHz. Light tissue gets the bright timbre right (clip 6), but in the sandhill rattle it brings back pitch jumps at every wall loss tried. No single setting fits both birds. Either the two species' syrinxes differ, or a one-flap source is too simple. For the dinosaur, trust where the crest puts the energy more than the texture of the sound.</p>
+</div>
+</div></section>
+
+<section class="band rule" id="dinosaur" aria-labelledby="dino-h"><div class="wrap">
+<h2 id="dino-h">The dinosaur: the crest deepens the call, and passage width decides the rest</h2>
+<div class="pair">
+<figure><div class="shot"><img src="fig/dino_sweep.png" alt="Two graphs of pitch heard against source tuning for the adult dinosaur. With narrow passages the crest holds the pitch near 34 Hz and then drags it along; with wide passages the pitch mostly follows the source." loading="lazy"></div><figcaption class="cap">Retuning the adult's source slowly. Faint red lines: the airway's resonances at 34, 101 and 168 Hz.</figcaption></figure>
+<div>
+<ul>
+<li><b>Narrow passages</b> (two 2.4 cm tubes): the crest captures the source as strongly as the first crane model did. On its own the source can barely hold a low note; through the crest it sounds a steady 34 Hz.</li>
+<li><b>Wide passages</b> (two 5 cm tubes): the source glides with a mild pull, like the recalibrated crane. Published reconstructions call the passages fairly narrow, but no diameters were available, so both are shown.</li>
+<li><b>The crest lowers the sound.</b> With the mouth open the strongest energy is near 135 Hz; through the crest it falls to 65 to 70 Hz, with a 34 Hz rumble beneath.</li>
+<li><b>The juvenile</b> sounds far higher: strongest peak near 215 Hz, at its short airway's resonance, and pitch near 310 Hz.</li>
+</ul>
+<p class="small muted">The source here is the crane-calibrated one, scaled up. The whooping crane check showed that source is too dull, so the clips' texture is a guess; the frequencies where the crest concentrates energy are firmer.</p>
+</div>
+</div>
+<div class="pair" style="margin-top:28px">
+<figure><div class="shot"><img src="fig/dino_hearing.png" alt="Spectra of the simulated calls. Adult calls peak between 65 and 95 Hz, near an estimated best hearing frequency of 80 Hz; the juvenile call peaks around 215 Hz; all lie below a 1.2 kHz upper limit." loading="lazy"></div><figcaption class="cap">Call spectra against hearing estimated from the length of lambeosaurine inner ears (Evans and colleagues, 2009).</figcaption></figure>
+<div>
+<h3>Could they hear it?</h3>
+<p>Inner ears fossilise too. From the inner ear of an adult <i>Hypacrosaurus</i>, a related crested dinosaur, best hearing is estimated near 80 Hz, with an upper limit around 1.2 kHz. The adult calls peak at 65 to 95 Hz, right there. The juvenile's call stays well under the adult limit, so adults could have heard their young.</p>
+<p class="small muted">Part of this match is built in: the source's tuning was scaled up from the crane. What isn't built in is that the crest's own resonances land in the same range.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band rule" id="assumptions" aria-labelledby="ass-h"><div class="wrap">
+<h2 id="ass-h">What the model assumes</h2>
+<p class="muted" style="max-width:46em">Bone fixes the airway's length, so the resonances are the most trustworthy part. The source organ, the passage width and the amount of soft tissue are the weakest links.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Quantity</th><th>Crane</th><th><i>Parasaurolophus</i></th><th>Basis and confidence</th></tr></thead>
+<tbody>
+<tr><td>Airway length</td><td>1.5 m whooping, 1.0 m sandhill</td><td>2.6 m adult, 0.40 m juvenile</td><td>Whooping crane from the literature; sandhill assumed. Adult chosen so the lowest resonance (34 Hz) falls within published estimates of 30 to 48 Hz; juvenile estimated from skull size.</td></tr>
+<tr><td>Bore</td><td>12 mm, 10 mm</td><td>Paired passages, 2.4 cm or 5 cm each</td><td>Assumed. The most consequential unknown: it sets whether the tube captures the source.</td></tr>
+<tr><td>Shape</td><td>Uniform tube, coils ignored</td><td>Uniform tube, loops and chambers ignored</td><td>Gentle bends barely matter; the crest's real chambers might.</td></tr>
+<tr><td>Sound source</td><td>One vibrating flap (cranes have two)</td><td>The same type, scaled ×8 (adult) and ×1.7 (juvenile) with body size</td><td>The dinosaur's source organ is unknown; a bird-like larynx was found in an ankylosaur.</td></tr>
+<tr><td>Tissue mass</td><td>×8 the first guess</td><td>Carried over, then scaled</td><td>Fitted to the sandhill recording. Makes the whooping crane call too dull; lighter tissue fixes that but breaks the sandhill fit.</td></tr>
+<tr><td>Wall loss</td><td>×3 a smooth tube</td><td>×3 a smooth tube</td><td>Fitted to the same recording; trades off against tissue mass.</td></tr>
+<tr><td>Lung pressure</td><td>3 to 4.8 kPa sandhill, 6 kPa whooping</td><td>3.5 kPa</td><td>Typical of birds; assumed for the dinosaur.</td></tr>
+<tr><td>Mouth</td><td>Sound leaves the beak</td><td>Closed: all sound through the nostrils</td><td>The crest only matters with the mouth shut; the open-mouth clip shows the alternative.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band rule" id="sources" aria-labelledby="src-h"><div class="wrap">
+<div class="pair">
+<div>
+<h2 id="src-h">What this can and can't say</h2>
+<ul>
+<li>It was tuned on one sandhill recording (two birds, background noise) and checked on a whooping crane recording, using a few simple measures rather than a statistical fit.</li>
+<li>The check passed on pitch and failed on timbre: no single source setting fits both crane species.</li>
+<li>Timbre and loudness depend on the unknown source; the resonance pattern does not.</li>
+<li>The model is a simplified physical sketch (a one-mass flap and a single uniform tube), not a full 3D acoustic simulation of a scanned crest.</li>
+<li>The page's illustrations are schematic drawings, not anatomical reconstructions.</li>
+</ul>
+</div>
+<div>
+<h2>Sources</h2>
+<ul class="small">
+<li>Evans, Ridgely and Witmer (2009), lambeosaurine brains, inner ears and crests, <i>Anatomical Record</i>. <a href="https://people.ohio.edu/witmerl/Downloads/2009_Evans_et_al._lambeosaurine_brains_&amp;_crests.pdf">PDF</a></li>
+<li>Weishampel (1981), acoustic analysis of lambeosaurine nasal cavities; summary of the 48 Hz estimate. <a href="https://hoopermuseum.earthsci.carleton.ca/hadrosaur/dyk3.html">Hooper Museum</a></li>
+<li>Diegert and Williamson's CT-based crest model, Sandia National Laboratories. <a href="https://www.sandia.gov/labnews/1997/12/19/dinosaur-story/">Sandia Lab News, 1997</a></li>
+<li>Farke and colleagues (2013), the juvenile <i>Parasaurolophus</i>, <i>PeerJ</i>. <a href="https://peerj.com/articles/182">Article</a></li>
+<li>Roberts (1880), tracheal coiling in sandhill and whooping cranes. <a href="https://www.journals.uchicago.edu/doi/10.1086/272491">Journal page</a></li>
+<li>Fitch on tracheal elongation and size exaggeration. <a href="https://www.harvardmagazine.com/2001/03/bluffing-the-baritone-html">Harvard Magazine</a></li>
+<li>Sandhill crane recording, Yellowstone sound library, public domain. <a href="https://commons.wikimedia.org/wiki/File:Yellowstone_sound_library_-_Sandhill_Crane_-_001.mp3">Wikimedia Commons</a></li>
+<li>Whooping crane, female, Paynes Prairie, Florida, 2016, recorded by J. Frank Goodwin. <a href="https://xeno-canto.org/329823">xeno-canto XC329823</a>, CC BY-NC-SA.</li>
+<li class="muted">The whooping crane clip here is a trimmed and high-pass filtered excerpt, shared under the same licence.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<script>
+{
+const tubes=[
+  {n:'Whooping crane windpipe',s:'from the literature',L:1.5,c:'cr'},
+  {n:'Sandhill crane windpipe',s:'assumed',L:1.0,c:'cr'},
+  {n:'Crane neck alone',s:'control: no coils',L:0.75,c:'cr'},
+  {n:'Parasaurolophus, adult',s:'throat to nostrils',L:2.6,c:'di'},
+  {n:'Parasaurolophus, juvenile',s:'small early crest',L:0.40,c:'di'}];
+const maxL=2.6, cs=350;
+document.getElementById('tubes').innerHTML=tubes.map(t=>`<div class="tube"><div class="lab">${t.n}<span>${t.s}</span></div><div class="track"><i class="${t.c}" style="width:${(t.L/maxL*100).toFixed(1)}%"></i></div><div class="val"><b>${t.L.toFixed(2).replace(/0$/,'')} m</b>lowest ${Math.round(cs/(4*t.L))} Hz, steps ${Math.round(cs/(2*t.L))} Hz</div></div>`).join('');
+
+const tracks={crane:[
+  {f:'sandhill_real',t:'1. Real sandhill crane',d:'Yellowstone recording. A pulsed rattle whose pulses glide in pitch.'},
+  {f:'sandhill_model_before',t:'2. Sandhill model, first settings',d:'Same pulse-by-pulse instructions; the windpipe pins the pitch to two flat tones.'},
+  {f:'sandhill_model_after',t:'3. Sandhill model, calibrated',d:'Heavier tissue and a lossier windpipe: the pulses glide.'},
+  {f:'whooping_model_calibrated',t:'4. Whooping crane, predicted',d:'The calibrated model with a 1.5 m windpipe, steered along a real call’s pitch.'},
+  {f:'whooping_real_female',t:'5. Real whooping crane',d:'A single female in Florida (J. Frank Goodwin, xeno-canto XC329823).'},
+  {f:'whooping_model_light',t:'6. Whooping crane, light tissue',d:'The same prediction with the first, lighter tissue: brighter, closer to the real timbre.'}],
+ dino:[
+  {f:'para_adult_narrow',t:'Adult, narrow passages',d:'The crest holds the source: a 34 Hz rumble under a call near 70 Hz.'},
+  {f:'para_adult_wide',t:'Adult, wide passages',d:'The source glides, with a mild pull from the crest.'},
+  {f:'para_adult_highsource',t:'Adult, higher-tuned source',d:'Pitch held near the crest’s second resonance, about 95 Hz.'},
+  {f:'para_adult_mouth_open',t:'Adult, mouth open',d:'Crest bypassed: the strongest energy moves up to about 135 Hz.'},
+  {f:'para_juvenile',t:'Juvenile',d:'Short airway: strongest peak near 215 Hz, pitch near 310 Hz.'}]};
+const play='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3 L15 9 L5 15 Z" fill="currentColor"/></svg>';
+const pause='<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 3 H8 V15 H4 Z M10 3 H14 V15 H10 Z" fill="currentColor"/></svg>';
+const row=(x,id)=>`<div class="player" data-f="${x.f}" id="${id}"><button type="button" aria-label="Play: ${x.t}">${play}</button><div class="t">${x.t}</div><div class="d">${x.d}</div><div class="bar"><i></i></div></div>`;
+document.getElementById('t-crane').innerHTML=tracks.crane.map((x,i)=>row(x,'pc'+i)).join('');
+document.getElementById('t-dino').innerHTML=tracks.dino.map((x,i)=>row(x,'pd'+i)).join('');
+document.getElementById('hero-crane').innerHTML=row({f:'sandhill_real',t:'Hear a real crane',d:''},'hc').replace('<div class="d"></div>','');
+document.getElementById('hero-dino').innerHTML=row({f:'para_adult_narrow',t:'Hear the model crest',d:'Needs headphones or a speaker with real bass'},'hd');
+let cur=null;
+const stop=()=>{if(!cur)return;cur.a.pause();cur.el.classList.remove('on');cur.b.innerHTML=play;cur.b.setAttribute('aria-label',cur.b.getAttribute('aria-label').replace('Pause','Play'));};
+for(const el of document.querySelectorAll('.player')){
+  const b=el.querySelector('button'),bar=el.querySelector('.bar i');
+  let a=null;
+  b.addEventListener('click',()=>{
+    if(cur&&cur.el===el&&!a.paused){stop();cur=null;return;}
+    stop();
+    if(!a){a=new Audio('audio/'+el.dataset.f+'.wav');a.addEventListener('timeupdate',()=>{bar.style.width=(a.duration?a.currentTime/a.duration*100:0)+'%'});a.addEventListener('ended',()=>{stop();bar.style.width='0%';cur=null});}
+    a.currentTime=0;cur={a,el,b};
+    a.play().then(()=>{el.classList.add('on');b.innerHTML=pause;b.setAttribute('aria-label',b.getAttribute('aria-label').replace('Play','Pause'));}).catch(()=>{cur=null;el.querySelector('.t').textContent+=' (playback blocked)';});
+  });
+}
+}
+</script>
+</body>
+</html>
